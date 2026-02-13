@@ -310,7 +310,7 @@ body {
 
 .policy__grid{
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
   column-gap: clamp(16px, 2.5vw, 32px);
   align-items: start;
   padding: 0 80px;
@@ -327,7 +327,8 @@ body {
 
 .policy__text{
   font-family: "Noto Sans JP", sans-serif;
-  max-width: 650px;      /* Figmaの width:578px 近辺 */
+  max-width: 900px;
+  width: 100%;
   font-size:clamp(14px, 1.2vw, 16px);
   line-height: 1.9;      /* 行間はここで再現 */
   font-weight: 500;      /* Medium相当なら500 */
@@ -631,7 +632,7 @@ body {
 
 .contact-card__list{
   margin: 0 0 16px;
-  list-style: disc;
+  list-style: none;
   padding-left: 1.2em;
   font-family: "Noto Sans JP", system-ui, sans-serif;
   font-weight: 500;
@@ -896,11 +897,10 @@ body {
   }
 
   /* ヒーローセクション　スマホ版 */
-
   .hero{
     /* 端末のUI込みでも崩れにくい */
-    min-height: 640px;
-    height: 100svh;
+    min-height: auto;
+    height: 573px;
   }
 
   /* containerの中身を「下寄せ」する */
@@ -911,6 +911,7 @@ body {
     align-items: flex-end;        /* 右寄せ（Figmaの雰囲気） */
     gap: 16px;
     padding: 0 20px 56px;         /* 左右余白＋下余白 */
+    height: 100%;
   }
 
   /* PCのabsoluteを解除して自然な流れに */
@@ -936,7 +937,6 @@ body {
     position: static;
     right: auto;
     bottom: auto;
-
     width: 100%;
     display: flex;
     justify-content: flex-end;    /* 右寄せ（必要なら center に変更OK） */
@@ -946,6 +946,12 @@ body {
   .hero__btn--beige{
     width: 140px;
     height: 36px;
+  }
+
+  .hero__btn--beige:hover{
+  transform: translateY(0);                 /* 浮かせない */
+  filter: brightness(1.05) saturate(1.05);  /* ちょい明るく */
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12); 
   }
 
   .hero__btn-text{
@@ -1156,9 +1162,8 @@ body {
     margin: 0 0 10px;
   }
 
-  /* 箇条書きを画像のように中央寄せ＋「・」表現 */
   .contact-card__list{
-    list-style: disc;
+    list-style: none;
     padding-left: 1.2em;
 
     display: block;
@@ -1179,6 +1184,18 @@ body {
 
   .contact-cta{
     margin-top: 10px;
+  }
+
+  .footer .nav-list{
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 18px;
+    padding-inline: 16px;
+  }
+
+  .footer .nav__link{
+    font-size: 14px;
+    white-space: normal;
   }
 }
 
