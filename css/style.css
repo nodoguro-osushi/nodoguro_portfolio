@@ -1,0 +1,1185 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font-size: 14px;
+}
+
+:root{
+  --container: 1440px;
+}
+
+@media (max-width: 768px){
+}
+
+.container{
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ヘッダー */
+.header{
+  position: fixed;
+  top: 0;
+  padding-left: 80px;
+  width: 100%;
+  height: 64px;
+  background: #fff;
+  z-index: 1000;
+}
+
+.header-container{
+  position: relative;          /* 中央navをabsoluteで置くため */
+  height: 64px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 左：ロゴ */
+.header__brand{
+  display: inline-flex;
+  align-items: center;
+}
+.header__logo{
+  width: 90px;                 /* 画像に合わせて微調整してOK */
+  height: auto;
+  display: block;
+}
+
+/* 中央：ナビを“画面中央”に固定 */
+/* 中央：ナビを“ヘッダー内の画面中央”に固定 */
+.header .nav{
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.header .nav-list{
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.header .nav__link{
+  font-family: "Poppins","Noto Sans JP",sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #222;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* SNS */
+.sns{
+  display: flex;
+}
+
+/* snsリンク */
+.sns__link{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;                 /* 画像は白 */
+  text-decoration: none;
+  font-size: 22px;           
+}
+
+.header .sns__link{
+  transform: translateZ(0);
+}
+
+.header .sns__link:hover {
+  transform: translateY(0);                 /* 浮かせない */
+  filter: brightness(1.08) saturate(1.05);  /* ちょい明るく */
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);  /* うっすら影 */
+}
+
+.header .sns__link:active{
+  transform: translateY(1px);              /* 押した感 */
+  filter: brightness(1.02);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.10);
+}
+
+/* sns 四角 */
+.sns__link--square{
+  width: 64px;                
+  height: 64px;
+  gap: 0px;
+}
+
+/* メール：青　*/
+.sns__link--blue{
+  background: linear-gradient(to bottom right, rgba(16, 76, 145, 0.8), #102B49 100%);
+  color: #fff;
+}
+
+/* X：ピンク */
+.sns__link--pink{
+  background: linear-gradient(to bottom right, #EFC9AF 0%, #97501F 100%);
+  color: #fff;
+}
+
+/* ヒーローセクション */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 810px;
+  height: min(810px, 100vh);
+  overflow: hidden;
+}
+
+.hero > .container{
+  height: 100%;
+  position: relative; 
+}
+
+.hero__background {
+  position: absolute;
+  inset: 0;
+  background: url(../img/hero-img.png) center/cover no-repeat;
+  z-index: 0;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.10);
+  z-index: 1;
+}
+
+.hero__inner{
+  position: relative;
+  height: 100%;
+  z-index: 2;
+}
+
+.hero-content{
+  position: absolute;
+  right: 80px;
+  bottom: clamp(140px, 12vw, 170px);
+  text-align: right;
+}
+
+.hero__title {
+  margin: 0;
+  color: #fff;
+  text-shadow: 0px 10px 28px rgba(255, 255, 255, 0.2);
+  font-family: Poppins, sans-serif;
+  font-weight: 700;
+  font-size: clamp(120px, 12vw, 160px); 
+  line-height: 0.95;
+}
+
+.hero__subtitle {
+  margin: 16px 0;
+  color: #fff;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+  font-family: Noto Sans JP, sans-serif;
+  font-weight: 500;
+  font-size: clamp(24px, 2.2vw, 32px);
+}
+
+.hero__btn {
+  position: absolute;
+  right: 80px;
+  bottom: clamp(60px, 7vw, 90px);
+  gap: clamp(16px, 1.6vw, 18px);
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero__btn--beige{
+  width: clamp(129px, 18vw, 194px);
+  height: clamp(36px, 4vw, 40px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #F1EFE9;
+  text-decoration: none;
+}
+
+.hero__btn-text {
+  color: #222;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 500;
+  font-size: clamp(14px, 1.4vw, 16px);
+}
+
+/* アバウトセクション */
+.about{
+  width: 100%;
+  padding: 80px 0;
+  background: #fff;
+}
+
+.about__content{
+  width: 100%;
+  margin: 0 auto;
+}
+
+.about__profile{
+  display: grid;
+  grid-template-columns: 500px minmax(0, 400px);
+  grid-template-rows: auto auto;
+  column-gap: 100px;
+  align-items: center;
+  justify-content: center;
+  min-height: 500px;
+}
+
+.about__media{
+  position: relative;
+  width: 414px;
+  height: 414px;
+  align-self: center;
+  margin:32px 0 0;
+}
+
+.about__right{
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.about__title{
+  color: #222;
+  font-family: Poppins, sans-serif;
+  font-weight: 500;
+  font-size: 40px;  /* 基準値（縮小はscaleで行う） */
+  margin: 0 ;
+  text-align: center;
+}
+
+/* ピンクPNG */
+.about__profile-figure{
+  position: absolute;
+  top: -18%;
+  right: -22%;
+  width: 68%;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 丸画像：縮尺維持（親に追従） */
+.about__profile-image{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 35%;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+  z-index: 1;
+}
+
+.about__text{
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0 ;
+  max-width: 507px;
+  background: none;
+  overflow: visible;
+  color: #222;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 16px; 
+  font-weight: 500;
+  line-height: 2.0;
+}
+
+.about__text p{ margin: 0 0 28px; }
+.about__text p:last-child{ margin-bottom: 0; }
+
+/* ポリシーセクション */
+.policy{
+  background: #F1EFE9; 
+  width: 100%;
+  padding: 64px 0;
+}
+
+.policy__grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  column-gap: clamp(16px, 2.5vw, 32px);
+  align-items: start;
+  padding: 0 80px;
+}
+
+.policy__title{
+  margin: 0 0 80px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;      /* Mediumの代わり */
+  font-size: 40px;
+  line-height: 1.1;
+  color: #222;
+}
+
+.policy__text{
+  font-family: "Noto Sans JP", sans-serif;
+  max-width: 650px;      /* Figmaの width:578px 近辺 */
+  font-size:clamp(14px, 1.2vw, 16px);
+  line-height: 1.9;      /* 行間はここで再現 */
+  font-weight: 500;      /* Medium相当なら500 */
+}
+
+.policy__text p{
+  margin:  0 0 clamp(20px, 2.6vw, 44px);     /* 段落間（Figmaの空き） */
+}
+
+.policy__text p:last-child{
+  margin-bottom: 0;
+}
+
+/* 右側画像 */
+.policy__media{
+  display: grid;
+  row-gap: clamp(18px, 2.5vw, 38px);
+}
+
+.policy__figure{
+  margin: 0;
+  width: clamp(260px, 30vw, 480px);
+}
+
+.policy__figure--img1{
+  justify-self: end;     /* 上の画像が右寄り */
+}
+
+.policy__figure--img2{
+  justify-self: start;   /* 下の画像が少し左寄り */
+}
+
+.policy__figure img{
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  height: auto;
+  object-fit: cover;
+}
+
+/* ワークセクション */
+.works {
+  padding: 80px;
+  background: #fff;
+}
+
+.works__title {
+  margin: 0 0 40px;
+  text-align: center;
+  font-family: Poppins, sans-serif;
+  font-weight: 500;
+  font-size: 40px;
+  color: #222;
+}
+/* Grid layout (左大 + 右2段) */
+.works__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 299px 308px;
+  gap: 4px; /* 画像同士をピッタリにしたいなら0。余白欲しければ 12px など */
+}
+
+/* 左の大きいカードは2行ぶち抜き */
+.works__card--web {
+  grid-row: 1 / span 2;
+}
+
+/* Card base */
+.works__card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  color: #fff;
+  overflow: hidden;
+  background-position: center;
+  background-size: cover;
+
+  filter: grayscale();
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+.works__card:hover{
+  filter: grayscale(0);
+  transform: scale(1.01);
+}
+
+.works__card:hover::after {
+  background: rgba(0,0,0,0.28);
+}
+
+/* title on card */
+.works__card-title {
+  position: relative; /* overlayより前面 */
+  z-index: 1;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 500;
+  font-size: 32px;
+  text-align: center;
+  margin: 0;
+}
+/* Images */
+.works__card--web {
+  background-image: url("../img/work-img1.png");
+  min-height: 611px; /* 念のため。grid-rowぶち抜き時に高さが足りない場合に効く */
+}
+
+.works__card--poster {
+  background-image: url("../img/work-img2.jpg");
+}
+
+.works__card--brochure {
+  background-image: url("../img/work-img3.png");
+}
+
+/* More button area */
+.works__more {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.works__more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 40px;
+  border-radius: 20px;
+  background: #104c91;
+  color: #fff;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  text-decoration: none;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.works__more-btn:hover{
+  transform: translateY(0);
+  filter: brightness(1.1);
+}
+
+/* オーダーフローセクション */
+.order-flow {
+  background:#F1EFE9;
+  padding: 80px 76px;
+}
+
+.order-flow__title {
+  margin: 0 0 56px;
+  text-align: center;
+  font-family: Poppins, sans-serif;
+  font-weight: 500;
+  font-size: 40px;
+  color: #222;
+}
+
+.order-flow__grid{
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  column-gap: clamp(20px, 2.2vw, 36px);
+  align-items: start;
+}
+
+/* 各ステップ */
+.order-flow__step{
+  text-align: center;
+}
+
+/* アイコンの大きさ（画像だと結構大きい） */
+.order-flow__icon{
+  width: 180px;
+  height: 150px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+/* Font Awesomeの見た目をここで統一 */
+.order-flow__icon i{
+  font-size: 120px;   /* ←この数字で一括調整 */
+  color: #222;
+  line-height: 1;
+}
+
+.order-flow__step-title{
+  margin: 0 0 14px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  color: #222;
+}
+
+.order-flow__step-text{
+  margin: 0 auto;
+  max-width: 240px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #222;
+  opacity: 0.9;
+}
+
+.order-flow__arrow{
+  --arrow-w: clamp(20px, 3vw, 60px);   /* 横幅（画面に応じて縮む） */
+  --arrow-h: clamp(20px, 2vw, 60px);   /* 高さ（画面に応じて縮む） */
+
+  width: 0;
+  height: 0;
+  border-top: var(--arrow-h) solid transparent;
+  border-bottom: var(--arrow-h) solid transparent;
+  border-left: var(--arrow-w) solid #EFC9AF;
+
+  align-self: start;
+  margin-top: clamp(24px, 2.2vw, 60px); /* 縦位置も可変 */
+}
+
+/* コンタクトセクション */ 
+.contact{
+  background: #fff;
+  min-height: 540px;
+  padding-block: 72px 56px;
+
+  display: grid;
+  place-items: center;
+  gap: 24px;
+}
+
+/* containerは共通CSSでOK。ここでは中身を縦に並べる */
+.contact .container{
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+
+.contact__title{
+  margin: 0;
+  font-family: Poppins, sans-serif;
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1.1;
+  text-align: center;
+  color: #222;
+}
+
+/* card */
+.contact-card{
+  width: min(900px, 100%);
+  min-height: 282px;
+  background: rgba(239,201,175,0.6); /* ピンク */
+  padding: 40px 98px;
+
+  display: flex;
+  align-items: center;
+  gap: 64px;
+}
+
+/* icon（内側の白丸） */
+.contact-card__icon{
+  position: relative;
+  width: 189px;
+  height: 189px;
+  border-radius: 50%;
+  background: #fff;
+
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.contact-card__icon i{
+  font-size: 84px;
+  color: #222;
+  line-height: 1;
+}
+
+/* body */
+.contact-card__body{
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-card__subtitle{
+  margin: -8px 0 16px;
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  color: #222;
+}
+
+.contact-card__lead{
+  margin: 0 0 16px;
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #222;
+}
+
+.contact-card__list{
+  margin: 0 0 16px;
+  list-style: disc;
+  padding-left: 1.2em;
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #222;
+}
+
+.contact-card__note{
+  margin: 0;
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #222;
+}
+
+/* button */
+.contact-cta{
+  display: inline-grid;
+  place-items: center;
+  width: 194px;
+  height: 40px;
+  border-radius: 999px;
+  background: #104c91;
+  color: #fff;
+  text-decoration: none;
+
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.contact-cta:hover{
+  filter: brightness(1.10);
+}
+
+/* フッター */
+.footer {
+  width: 100%;
+  height: 312px;
+  background: rgba(255,255,255,1);
+  position: relative;
+  overflow: hidden;
+}
+
+.footer__background {
+  width: 100%;
+  height: 312px;
+  background: rgba(241,239,233,1);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.footer__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer__logo {
+  width: 136px;
+  height: 77px;
+  margin-bottom: 32px;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.footer__logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.footer .nav {
+  position: static;
+  transform: none;
+  margin-bottom: 20px;
+}
+
+.footer .nav-list {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+}
+
+.footer .nav__link {
+  font-family: "Poppins","Noto Sans JP",sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #222;
+  text-decoration: none;
+  white-space: nowrap;
+  text-align: right;
+  transition: opacity 0.3s ease;
+}
+
+.nav__link:hover {
+  opacity: 0.7;
+}
+
+/* sns 円形 */
+.footer .sns{
+  gap: 16px;
+}
+
+.footer .sns__link:hover{
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.sns__link--circle {
+  width: 49px;
+  height: 50px;
+  border-radius: 50%;
+  box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* sns 白色 */
+.sns__link--white {
+  background: rgba(255,255,255,1);
+  color: rgba(34,34,34,1);
+}
+
+/* スマホ版メディアクエリ */
+@keyframes fadeIn {
+  0% { top: 45%; opacity: 0; }
+  100% { top: 50%; opacity: 1; }
+}
+
+/* 共通（PC含む）：モバイル用UIは基本非表示 */
+.hamburger,
+.nav-menu,
+.menu-overlay {
+  display: none;
+}
+
+/* オーバーレイのベース（activeで表示） */
+.menu-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.25);
+  z-index: 1200;
+}
+
+/* 767px以下：スマホだけ表示・挙動を有効化 */
+@media (max-width: 767px){
+
+  /* ヘッダーの余計な左paddingをスマホで解除（重要） */
+  .header{
+    padding-left: 0;
+  }
+
+  /* PC用ナビ・SNSはスマホで隠す */
+  .header .nav,
+  .header .sns{
+    display: none;
+  }
+
+  /* 右上のハンバーガー配置（ヘッダー内） */
+  .hamburger{
+    display: block;
+    width: 44px;          /* 押しやすさ優先 */
+    height: 36px;
+    position: absolute;
+    top: 14px;            /* header高さ64px想定 */
+    right: 16px;
+    cursor: pointer;
+    user-select: none;
+    border: 2px solid #333;
+    border-radius: 10px;
+    background: #fff;
+    transition: all 0.3s;
+    z-index: 1300;        /* メニューより上 */
+  }
+
+  .hamburger:hover{
+    border-color: #666;
+    background: #f5f5f5;
+  }
+
+  /* 3本線（span） */
+  .hamburger__line{
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    height: 2px;
+    background: #333;
+    transition: all 0.3s ease;
+  }
+  .hamburger__line:nth-child(1){ top: 10px; }
+  .hamburger__line:nth-child(2){ top: 50%; transform: translateY(-50%); }
+  .hamburger__line:nth-child(3){ bottom: 10px; }
+
+  /* activeで×に */
+  .hamburger.active .hamburger__line:nth-child(1){
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .hamburger.active .hamburger__line:nth-child(2){
+    opacity: 0;
+  }
+  .hamburger.active .hamburger__line:nth-child(3){
+    bottom: 50%;
+    transform: translateY(50%) rotate(-45deg);
+  }
+
+  /* メニュー本体（中央表示） */
+  .nav-menu{
+    display: none;
+    flex-direction: column;
+
+    position: fixed;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(86vw, 360px);
+    max-height: 70vh;
+
+    background: #fff;
+    border: 3px solid #333;
+    border-radius: 12px;
+
+    opacity: 0;
+    overflow-y: auto;
+    z-index: 1250;
+  }
+
+  .nav-menu.active{
+    display: flex;
+    animation: fadeIn 0.4s forwards;
+  }
+
+  .nav-menu a{
+    text-decoration: none;
+    color: #333;
+    padding: 14px 18px;
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    transition: all 0.3s;
+  }
+
+  .nav-menu a:hover{
+    background: #f8f8f8;
+    padding-left: 24px;
+  }
+
+  /* オーバーレイ表示 */
+  .menu-overlay.active{
+    display: block;
+  }
+
+  /* ヒーローセクション　スマホ版 */
+
+  .hero{
+    /* 端末のUI込みでも崩れにくい */
+    min-height: 640px;
+    height: 100svh;
+  }
+
+  /* containerの中身を「下寄せ」する */
+  .hero__inner{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;        /* 右寄せ（Figmaの雰囲気） */
+    gap: 16px;
+    padding: 0 20px 56px;         /* 左右余白＋下余白 */
+  }
+
+  /* PCのabsoluteを解除して自然な流れに */
+  .hero-content{
+    position: static;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    text-align: right;
+  }
+
+  .hero__title{
+    font-size: clamp(56px, 12vw, 88px);
+    line-height: 0.95;
+  }
+
+  .hero__subtitle{
+    margin: 12px 0 0;
+    font-size: clamp(14px, 3.8vw, 18px);
+  }
+
+  .hero__btn{
+    position: static;
+    right: auto;
+    bottom: auto;
+
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;    /* 右寄せ（必要なら center に変更OK） */
+    gap: 12px;
+  }
+
+  .hero__btn--beige{
+    width: 140px;
+    height: 36px;
+  }
+
+  .hero__btn-text{
+    font-size: 14px;
+  }
+
+  /* アバウトセクション　スマホ版 */
+  .about{
+    padding: 56px 16px;
+  }
+
+  .about__content{
+    width: 100%;
+    height: auto;
+    transform: none;
+  }
+
+  .about__title{
+    position: static;
+    transform: none;
+    font-size: 28px;
+    margin: 24px 0 8px;
+  }
+
+  .about__profile{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    height: auto;
+  }
+
+  .about__media{
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(78vw, 320px);
+    height: min(78vw, 320px);
+    border-radius: 50%;
+    overflow: hidden;
+  }
+
+  .about__profile-image{
+    width: 100%;
+    height: 100%;
+    border-radius: 0;           /* ★img側は不要（楕円事故を避ける） */
+    object-fit: cover;
+    object-position: 50% 35%;
+    display: block;
+  }
+
+  .about__right{
+    gap: 16px;
+  }
+
+  .about__text{
+    position: static;
+    width: min(92vw, 520px);
+    height: auto;
+    font-size: 14px;
+    line-height: 1.9;
+    text-align: center;
+  }
+
+  /* ポリシーセクション　スマホ版 */
+  .policy{
+    padding: 48px 0;
+  }
+  
+  .policy__grid{
+    grid-template-columns: 1fr;  /* 2列→1列 */
+    row-gap: 28px;
+  }
+
+  .policy__media{
+    order: 3;           /* 画像を上にしたいなら */
+    row-gap: 0;
+  }
+
+  .policy__figure--img2{
+    display: block;
+    margin: 0;
+    justify-self: center; /* 中央寄せ */
+    width: min(100%, 520px);
+  }
+
+  .policy__figure--img1{
+    display: none;
+  }
+
+  .policy__title{
+    font-size: 32px;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .policy__text{
+    font-size: 15px;
+    line-height: 1.85;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ワークセクション　スマホ版 */
+  .works {
+    padding: 56px 0 64px;
+  }
+
+  .works__title {
+    font-size: 32px;
+    margin: 0 0 24px;
+  }
+
+  /* 2列→1列（縦並び） */
+  .works__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 12px; /* カード間の余白。ピッタリなら0 */
+  }
+
+  /* 左の大きいカードの “2段ぶち抜き” を解除 */
+  .works__card--web {
+    grid-row: auto;
+  }
+
+  /* スマホ時のカード高さ（好みで調整） */
+  .works__card {
+    min-height: 220px;
+  }
+
+  .works__card--web {
+    min-height: 320px;
+  }
+
+  .works__card-title {
+    font-size: 24px;
+  }
+
+  /* ボタンは下に来る（HTML順に従うので基本そのまま） */
+  .works__more {
+    margin-top: 24px;
+  }
+
+  /* オーダーフローセクション　スマホ版 */
+  .order-flow__grid{
+    grid-template-columns: 1fr;  /* 1列 */
+    row-gap: 18px;
+    justify-items: center;
+  }
+
+  /* 下向き矢印にして中央配置 */
+  .order-flow__arrow{
+    transform: rotate(90deg);
+    margin: 0;
+    align-self: center;
+  }
+
+  /* コンタクトセクション　スマホ版 */
+  .contact{
+    padding-block: 56px 48px;
+    gap: 18px;
+  }
+
+  .contact .container{
+    gap: 18px;
+  }
+
+  .contact__title{
+    font-size: 36px;
+  }
+
+  .contact-card{
+    width: min(680px, 100%);
+    padding: 28px 18px 26px;
+
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .contact-card__icon{
+    width: 150px;
+    height: 150px;
+    margin-top: 4px;
+  }
+
+  .contact-card__icon::before{
+    inset: -18px;
+    filter: blur(12px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.07);
+  }
+
+  .contact-card__icon i{
+    font-size: 64px;
+  }
+
+  .contact-card__subtitle{
+    font-size: 20px;
+    margin: 2px 0 6px;
+  }
+
+  .contact-card__lead{
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0 0 10px;
+  }
+
+  /* 箇条書きを画像のように中央寄せ＋「・」表現 */
+  .contact-card__list{
+    list-style: disc;
+    padding-left: 1.2em;
+
+    display: block;
+    gap: 8px;
+    justify-items: center;
+
+    font-size: 14px;
+  }
+
+  .contact-card__list li::before{
+    content: none;
+  }
+
+  .contact-card__note{
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .contact-cta{
+    margin-top: 10px;
+  }
+}
+
+

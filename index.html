@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NODOGURO DESIGN</title>
+    
+     <!-- meta:descというタブを入れる.検索エンジンでサイトタイトルの下に出てくるサイトの説明を入れられる -->
+     <meta name="description" content="そのWebデザインに、医療の視点を。あなたの想いが正しく伝わるサイトづくりをお手伝いします。">
+
+    <!-- CDN Links -->
+    <!-- Destyle.css -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/destyle.css@4.0.1/destyle.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Noto+Sans+JP:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- OGP -->
+    <meta property="og:title" content="NODOGURO DESIGN ポートフォリオサイト">
+    <meta property="og:description" content="webデザイナー nodoguroのポートフォリオサイトです。">
+    <meta property="og:url" content="">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="">
+
+    <!-- Twitter:OGP -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@nodoguro_osushi">
+    
+     <!-- 検索の非表示 -->
+    <meta name="robots" content="noindex">
+</head>
+
+<body>
+    <!-- ヘッダーセクション -->
+    <header class="header">
+        <div class="header-container">
+            <!-- サイトロゴ -->
+            <a href="#" class="header__brand"><img src="img/logo-img.png" alt="サイトロゴ" class="header__logo"></a>
+            <!-- ナビゲーション -->
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#about" class="nav__link">About</a></li>
+                    <li><a href="#policy" class="nav__link">Policy</a></li>
+                    <li><a href="#works" class="nav__link">Works</a></li>
+                    <li><a href="#orderflow" class="nav__link">Order flow</a></li>
+                    <li><a href="#contact" class="nav__link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="sns">
+                <a href="#" class="sns__link sns__link--blue sns__link--square"><i class="fa-regular fa-envelope"></i></a>
+                <a href="#" class="sns__link sns__link--pink sns__link--square"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+            
+            <!-- スマホ用：ハンバーガー（button推奨） -->
+            <button id="hamburger" class="hamburger" type="button" aria-label="メニューを開く" aria-expanded="false">
+                <span class="hamburger__line"></span>
+                <span class="hamburger__line"></span>
+                <span class="hamburger__line"></span>
+            </button>
+
+            <!-- スマホ用：メニュー（中央に出す） -->
+            <nav id="mobileMenu" class="nav-menu" aria-hidden="true">
+                <a href="#about">About</a>
+                <a href="#policy">Policy</a>
+                <a href="#works">Works</a>
+                <a href="#orderflow">Order flow</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            
+            <!-- （任意）背景オーバーレイ：押したら閉じられる -->
+            <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>        
+        </div>
+    </header>
+
+<main>
+    <!-- ヒーローセクション -->
+    <section class="hero" id="hero">
+        <div class="hero__background" aria-hidden="true"></div>
+        <div class="hero__overlay" aria-hidden="true"></div>
+        
+        <div class="container hero__inner">
+            <div class="hero-content">
+                <h1 class="hero__title">NODOGURO<br>DESIGN</h1>
+                <p class="hero__subtitle">そのWebデザインに、医師の視点を。</p>
+            </div>
+
+            <div class="hero__btn">
+                <a href="#works" class="hero__btn--beige">
+                    <span class="hero__btn-text">制作実績を見る</span>
+                </a>
+                <a href="#contact" class="hero__btn--beige">
+                    <span class="hero__btn-text">お問い合わせ</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- アバウトセクション -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about__content">             
+                <div class="about__profile">
+                    <figure class="about__media">
+                        <img class="about__profile-figure" src="img/figure-img.png" alt="ピンク図形">
+                        <img class="about__profile-image" src="img/profile-img.png" alt="プロフィール画像">
+                    </figure>
+
+                    <div class="about__right">
+                        <h2 class="about__title">About</h2>   
+                        <div class="about__text">
+                            <p class="about__intro">現役内科医 / Webデザイナーのnodoguroと申します。<br>
+                            WebサイトやLP制作のほか、チラシ、名刺などの紙媒体も承ります。</p>
+                        
+                            <p class="about__service">医療機関HPのWeb記載義務についても把握しております。<br>
+                            医療サイト制作もお任せ下さい。</p>
+                        
+                            <p class="about__concept">コンセプトを正しくお伝えし、<br>
+                            集客につながるサイトづくりをモットーとしています。<br>
+                            ぜひお気軽にお問い合わせください。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ポリシーセクション -->
+    <section class="policy" id="policy">
+        <div class="container">
+            <div class="policy__grid">
+                <div class="policy__content">
+                    <h2 class="policy__title" id="policy-title">Policy</h2>
+                    <div class="policy__text">
+                        <p>何を大切にし、どんな方に何を伝えたいか。<br>
+                            納得がいくまで、丁寧にカウンセリングをさせていただきます。</p>
+
+                        <p>現役医師だからこそ、web制作に活かせる視点があります。</p>
+
+                        <p>私自身も地元での開業を目指しています。<br>
+                            地域の患者さんに、私たちの思いを正しく知ってもらうために。<br>
+                            顔の見える関係を築き、信頼できる医院をつくり上げていくために。<br>
+                            web制作が一つの手立てになります。</p>
+
+                        <p>その考えから、”想いを正しく伝える”webデザイナーとして活動を始めました。</p>
+                            
+                        <p>ぜひ、皆さんのお力になりたいと考えています。</p>
+                    </div>
+                </div>
+                    
+                <div class="policy__media" aria-hidden="true">
+                    <figure class="policy__figure policy__figure--img1">                            
+                        <img src="img/policy-img1.jpg" alt="二人で握手をする写真" />
+                    </figure>
+                    
+                    <figure class="policy__figure policy__figure--img2">
+                        <img src="img/policy-img2.jpg" alt="二人でPCを指差す写真" />
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ワークセクション -->
+    <section class="works" id="works">
+    <div class="container">
+        <h2 class="works__title">Works</h2>
+
+        <div class="works__grid">
+            <a class="works__card works__card--web" href="#">
+                <span class="works__card-title">Webサイト制作</span>
+            </a>
+            <a class="works__card works__card--poster" href="#">
+                <span class="works__card-title">院内掲示物</span>
+            </a>
+            <a class="works__card works__card--brochure" href="#">
+                <span class="works__card-title">パンフレット</span>
+            </a>
+        </div>
+
+        <div class="works__more">
+          <a class="works__more-btn" href="#">もっと見る</a>
+        </div>
+    </div>
+    </section>
+
+    <!-- オーダーフローセクション -->
+    <section class="order-flow" id="orderflow">
+    <div class="container">
+      <h2 class="order-flow__title">Order flow</h2>
+
+      <div class="order-flow__grid" aria-label="Order flow steps">
+        <div class="order-flow__step">
+          <div class="order-flow__icon">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+        </div>
+        <h3 class="order-flow__step-title">お問い合わせ</h3>
+        <p class="order-flow__step-text">メールもしくはXのDMで<br>お問い合わせください。</p>
+      </div>
+
+      <span class="order-flow__arrow" aria-hidden="true"></span>
+
+      <div class="order-flow__step">
+        <div class="order-flow__icon">
+          <i class="fa-regular fa-comments" aria-hidden="true"></i>
+        </div>
+        <h3 class="order-flow__step-title">ご相談</h3>
+        <p class="order-flow__step-text">メールやZoomなどを用いて<br>しっかりと納得いくまで<br>カウンセリングを行います。</p>
+      </div>
+
+      <span class="order-flow__arrow" aria-hidden="true"></span>
+
+      <div class="order-flow__step">
+        <div class="order-flow__icon">
+           <i class="fa-regular fa-handshake" aria-hidden="true"></i>
+        </div>
+        <h3 class="order-flow__step-title">最終チェック</h3>
+        <p class="order-flow__step-text">納品前の制作物について<br>最終のご確認をいただきます。</p>
+      </div>
+
+      <span class="order-flow__arrow" aria-hidden="true"></span>
+
+      <div class="order-flow__step">
+        <div class="order-flow__icon">
+           <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+        </div>
+        <h3 class="order-flow__step-title">納品</h3>
+        <p class="order-flow__step-text">納品後の保守、修正についても<br>適宜ご対応いたします。</p>
+      </div>
+    </div>
+    </div>
+    </section>
+
+<!-- コンタクトセクション -->
+    <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="contact__title">Contact</h2>
+
+      <div class="contact-card">
+        <div class="contact-card__icon" aria-hidden="true">
+          <i class="fa-regular fa-envelope"></i>
+        </div>
+
+        <div class="contact-card__body">
+          <h3 class="contact-card__subtitle">依頼をご検討中のお客さま</h3>
+          
+          <p class="contact-card__lead">
+          以下をご記載の上、メールでお問い合わせください。
+          </p>
+
+          <ul class="contact-card__list">
+          <li>お名前</li>
+          <li>依頼内容（web制作、チラシ、名刺　等）</li>
+          <li>ご希望の納品期日</li>
+          </ul>
+
+          <p class="contact-card__note">
+          ご確認次第、こちらから返信させていただきます。
+          </p>
+        </div>
+      </div>
+
+      <a class="contact-cta" href="mailto:yourmail@example.com">メールを送る</a>
+    </div>
+  </section>
+</main>
+
+<!-- フッター -->
+<footer class="footer">
+    <div class="footer__background"></div>
+    <div class="footer__content">
+      <div class="footer__logo">
+        <img src="./img/logo-img.png" alt="サイトロゴ" class="footer__logo-img">
+      </div>
+      
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav__link">About</a></li>
+          <li><a href="#policy" class="nav__link">Policy</a></li>
+          <li><a href="#works" class="nav__link">Works</a></li>
+          <li><a href="#orderflow" class="nav__link">Order flow</a></li>
+          <li><a href="#contact" class="nav__link">Contact</a></li>
+        </ul>
+      </nav>
+        
+      <div class="sns">
+        <a href="#" class="sns__link sns__link--white sns__link--circle"><i class="fa-regular fa-envelope"></i></a>
+        <a href="#" class="sns__link sns__link--white sns__link--circle"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+
+</body>
+</html>
